@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klub Odontologia Inteligente</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    body { background-color: #e9f3f3; color: #333; }
+
+    header {
+      background-color: #007d8c;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 40px;
+    }
+    header img { height:60px; }
+    header .social { color:white; font-size:0.9rem; }
+
+    /* CARROSSEL */
+    .carrossel { width:100%; height:300px; position:relative; overflow:hidden; }
+    .carrossel img {
+      width:100%; height:300px; object-fit:cover; position:absolute; opacity:0;
+      transition:opacity 1s ease-in-out;
+    }
+    .carrossel img.active{ opacity:1; }
+    .carrossel-dots { position:absolute; bottom:15px; width:100%; text-align:center; }
+    .carrossel-dots span {
+      display:inline-block; width:10px; height:10px; background-color:white;
+      border-radius:50%; opacity:0.5; margin:0 5px; cursor:pointer;
+    }
+    .carrossel-dots span.active { opacity:1; }
+
+    /* SEÇÕES */
+    section { padding:60px 10%; }
+    /* aplicamos background em seções pares com seletor mais seguro */
+    section[data-bg="true"] { background-color:#c9e7e7; }
+
+    .titulo-topico {
+      text-align:center; font-size:1.8rem; color:#007d8c; margin-bottom:30px; font-weight:600;
+    }
+
+    /* BLOCO VIDEO */
+    .video { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:30px; }
+    .video iframe { width:560px; height:315px; max-width:100%; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+
+    .texto { flex:1; background:white; border-radius:15px; padding:20px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+    .texto h3 { color:#007d8c; margin-bottom:10px; }
+    .texto p { line-height:1.6; }
+
+    /* VIDEOAULAS e MAIS VÍDEOS */
+    .videos-aulas, .mais-videos {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:25px; justify-items:center;
+    }
+    .videos-aulas iframe, .mais-videos iframe {
+      width:100%; height:220px; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* PROCEDIMENTOS */
+    .grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:20px;
+    }
+    .card {
+      background:white; border-radius:15px; padding:20px; text-align:center;
+      box-shadow:0 4px 8px rgba(0,0,0,0.1); cursor:pointer; transition:transform 0.2s ease;
+      user-select:none;
+    }
+    .card:hover { transform:scale(1.03); }
+    .card img { width:100%; border-radius:10px; margin-bottom:10px; display:block; }
+
+    .descricao {
+      max-height:0; overflow:hidden; background:#fff; border-radius:10px; margin-top:10px;
+      padding:0 10px; line-height:1.6; color:#333; box-shadow:0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.32s ease;
+    }
+    .descricao.ativa { padding:15px; max-height:400px; } /* ajustado pra caber textos maiores */
+    .descricao h4 { color:#007d8c; margin-bottom:8px; }
+
+    /* BLOCO IMAGEM LATERAL */
+    .bloco { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .bloco img { width:250px; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+
+    /* FAIXA TOPICOS */
+    .faixa-topicos {
+      display:flex; justify-content:space-around; flex-wrap:wrap; background-color:#007d8c;
+      padding:40px 10%; color:white; font-size:1.2rem;
+    }
+    .faixa-topicos div {
+      margin:10px; background-color:rgba(255,255,255,0.1); padding:10px 20px; border-radius:10px; cursor:pointer;
+      transition:background 0.3s ease;
+    }
+    .faixa-topicos div:hover { background-color:rgba(255,255,255,0.3); }
+
+    /* RODAPÉ */
+    footer { background-color:#007d8c; color:white; text-align:center; padding:30px 10%; }
+    footer .rodape-final { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:30px; border-top:1px solid rgba(255,255,255,0.3); padding-top:15px; }
+    footer img { height:40px; }
+
+    @media (max-width:768px){
+      .video, .bloco { flex-direction:column; }
+      .faixa-topicos { flex-direction:column; align-items:center; }
+      footer .rodape-final { flex-direction:column; gap:10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <img src="Logo Klub.png" alt="Logo Klub Odontologia Inteligente" />
+    <div class="social">ícones redes sociais</div>
+  </header>
+
+  <!-- CARROSSEL -->
+  <div class="carrossel" aria-hidden="false">
+    <img src="https://via.placeholder.com/1200x300/007d8c/ffffff?text=Carrossel+1" class="active" alt="Carrossel 1"/>
+    <img src="https://via.placeholder.com/1200x300/009ca8/ffffff?text=Carrossel+2" alt="Carrossel 2"/>
+    <img src="https://via.placeholder.com/1200x300/00b8b0/ffffff?text=Carrossel+3" alt="Carrossel 3"/>
+    <div class="carrossel-dots" role="tablist" aria-label="Controles do carrossel">
+      <span class="active" role="tab" aria-selected="true"></span>
+      <span role="tab" aria-selected="false"></span>
+      <span role="tab" aria-selected="false"></span>
+    </div>
+  </div>
+
+  <!-- 1º TÓPICO -->
+  <section data-bg="false">
+    <div class="titulo-topico">Tópico</div>
+    <div class="video">
+      <div class="texto">
+        <h3>Transforme Seu Sorriso</h3>
+        <p>Com tecnologia avançada e uma equipe especializada, oferecemos o que há de melhor em odontologia estética e restauradora.</p>
+      </div>
+      <!-- vídeo exemplo -->
+      <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" title="Vídeo Odontologia" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- VIDEO AULAS -->
+  <section id="videoaulas" data-bg="true">
+    <div class="titulo-topico">Vídeo Aulas</div>
+    <div class="videos-aulas">
+      <iframe src="https://www.youtube.com/embed/Z9AYPxH5NTM" title="Aula 1" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" title="Aula 2" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Aula 3" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- MAIS VÍDEOS (nova seção com 4 vídeos) -->
+  <section id="mais-videos" data-bg="false">
+    <div class="titulo-topico">Mais Vídeos</div>
+    <div class="mais-videos">
+      <!-- IDs reais de exemplo: troque pelos seus se desejar -->
+      <iframe src="https://www.youtube.com/embed/Z9AYPxH5NTM" title="Vídeo extra 1" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" title="Vídeo extra 2" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Vídeo extra 3" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/3JZ_D3ELwOQ" title="Vídeo extra 4" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- PROCEDIMENTOS -->
+  <section id="procedimentos" data-bg="true">
+    <div class="titulo-topico">Procedimentos</div>
+    <div class="grid">
+      <div class="card" data-proc="Implantes">
+        <img src="https://via.placeholder.com/250x200?text=Implantes" alt="Implantes"/>
+        <h4>Implantes</h4>
+        <div class="descricao" aria-hidden="true">
+          <h4>Implantes</h4>
+          <p>Implantes dentários substituem dentes perdidos com resultados naturais e duradouros. São feitos com materiais biocompatíveis que se integram ao osso, devolvendo função e estética.</p>
+        </div>
+      </div>
+
+      <div class="card" data-proc="Ortodontia">
+        <img src="https://via.placeholder.com/250x200?text=Ortodontia" alt="Ortodontia"/>
+        <h4>Ortodontia</h4>
+        <div class="descricao" aria-hidden="true">
+          <h4>Ortodontia</h4>
+          <p>Aparelhos modernos, inclusive alinhadores invisíveis, para corrigir o sorriso com conforto e eficiência, proporcionando harmonia facial.</p>
+        </div>
+      </div>
+
+      <div class="card" data-proc="Estética Dental">
+        <img src="https://via.placeholder.com/250x200?text=Estética+Dental" alt="Estética Dental"/>
+        <h4>Estética Dental</h4>
+        <div class="descricao" aria-hidden="true">
+          <h4>Estética Dental</h4>
+          <p>Facetas, restaurações e recontornos que realçam a beleza natural do sorriso, garantindo harmonia e confiança.</p>
+        </div>
+      </div>
+
+      <div class="card" data-proc="Clareamento">
+        <img src="https://via.placeholder.com/250x200?text=Clareamento" alt="Clareamento"/>
+        <h4>Clareamento</h4>
+        <div class="descricao" aria-hidden="true">
+          <h4>Clareamento</h4>
+          <p>Tratamentos seguros e eficazes para remover manchas e devolver o brilho ao seu sorriso, realizados por especialistas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCO IMAGEM -->
+  <section data-bg="false">
+    <div class="titulo-topico">Tópico</div>
+    <div class="bloco">
+      <img src="https://via.placeholder.com/250x300?text=Imagem+Lateral" alt="Imagem lateral"/>
+      <div class="texto">
+        <h3>Atendimento Personalizado</h3>
+        <p>Cada paciente é único. Oferecemos conforto, segurança e resultados duradouros.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA TOPICOS -->
+  <div class="faixa-topicos">
+    <div>Tópico 1</div>
+    <div>Tópico 2</div>
+    <div>Tópico 3</div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>Cabeçalho final</p>
+    <div class="rodape-final">
+      <img src="Logo Klub.png" alt="Logo Klub" />
+      <div>ícones redes sociais</div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    /* ===== Carrossel ===== */
+    (function(){
+      const slides = document.querySelectorAll(".carrossel img");
+      const dots = document.querySelectorAll(".carrossel-dots span");
+      let index = 0;
+      function showSlide(i){
+        slides.forEach((s, idx) => {
+          s.classList.toggle("active", idx === i);
+          dots[idx].classList.toggle("active", idx === i);
+          dots[idx].setAttribute("aria-selected", idx === i ? "true" : "false");
+        });
+      }
+      function nextSlide(){ index = (index + 1) % slides.length; showSlide(index); }
+      dots.forEach((dot, i) => dot.addEventListener("click", () => { index = i; showSlide(i); }));
+      // iniciar
+      showSlide(0);
+      setInterval(nextSlide, 4000);
+    })();
+
+    /* ===== Procedimentos (abrir descrição ao clicar) ===== */
+    (function(){
+      const cards = document.querySelectorAll(".card");
+      cards.forEach((card, idx) => {
+        card.addEventListener("click", (e) => {
+          // se clicar num link interno no futuro, podemos ignorar — por enquanto todo card é clicável
+          const descricoes = document.querySelectorAll(".descricao");
+          descricoes.forEach((d, i) => {
+            const shouldOpen = i === idx;
+            if (shouldOpen) {
+              d.classList.toggle("ativa");
+              d.setAttribute("aria-hidden", d.classList.contains("ativa") ? "false" : "true");
+            } else {
+              d.classList.remove("ativa");
+              d.setAttribute("aria-hidden", "true");
+            }
+          });
+        });
+      });
+
+      // Fechar todas ao clicar fora (opcional e útil)
+      document.addEventListener("click", function(ev){
+        const isCard = ev.target.closest(".card");
+        if (!isCard) {
+          document.querySelectorAll(".descricao.ativa").forEach(d => {
+            d.classList.remove("ativa");
+            d.setAttribute("aria-hidden", "true");
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
